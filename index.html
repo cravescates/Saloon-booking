@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIM Salon - Book Now</title>
+<style>body{font-family:sans-serif;background:#fff5f7;padding:20px;max-width:500px;margin:auto}h1{color:#d63384;text-align:center}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}button{background:#25D366;color:white;border:none;font-weight:bold}</style>
+</head><body>
+<h1>💇‍♀️ JIM Salon</h1><p style="text-align:center">Dubai • Book in 30 seconds</p>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Your Phone">
+<select id="service"><option>Haircut - AED 80</option><option>Blow Dry - AED 60</option><option>Color - AED 250</option><option>Manicure - AED 70</option><option>Facial - AED 150</option></select>
+<input id="date" type="date"><input id="time" type="time">
+<button onclick="book()">Book on WhatsApp ✨</button>
+<script>
+function book(){
+ const n=document.getElementById('name').value;
+ const s=document.getElementById('service').value;
+ const d=document.getElementById('date').value;
+ const t=document.getElementById('time').value;
+ const msg="Hi JIM Salon! I want to book: "+s+" on "+d+" at "+t+". Name: "+n;
+ window.open("https://wa.me/971500000000?text="+encodeURIComponent(msg));
+}
+</script></body></html>
