@@ -3,50 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JIM Salon - Book in 30 Seconds</title>
+<title>P&J Beauty Parlour - Book in 30 Seconds</title>
 <style>
 body { font-family: Arial, sans-serif; background: #fff5f5; margin: 0; padding: 20px; text-align: center; }
 img { width: 100%; max-width: 400px; display: block; margin: 0 auto; border-radius: 15px; }
 p { font-size: 18px; margin: 10px 0 20px; }
 input, select, button { width: 100%; max-width: 400px; padding: 15px; margin: 8px auto; display: block; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; box-sizing: border-box; }
 button { background: #000; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+.services { max-width: 400px; margin: 8px auto; text-align: left; background: #fff; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
+.services label { display: block; padding: 10px 0; font-size: 16px; cursor: pointer; border-bottom: 1px solid #eee; }
+.services label:last-child { border-bottom: none; }
+.services input { width: auto; display: inline-block; margin-right: 10px; transform: scale(1.3); }
+#assigned { max-width: 400px; margin: 10px auto; padding: 12px; background: #fff; border-radius: 10px; border: 1px solid #ddd; font-weight: bold; display: none; }
 </style>
 </head>
 <body>
 
-<img src="IMG-20261129-WA0287.jpg">
+<img src="logo.jpg">
 
-<p>Dubai • Book in 30 seconds</p>
+<p>Dubai • Your reliable beauticians • Book in 30 seconds</p>
+<p style="font-size:15px; color:#555;">Peace handles Ladies Hair Works, Hair Wash & Makeup • Jimmy handles the rest</p>
 
-<form>
-<input type="text" placeholder="Your Name" required>
-<input type="tel" placeholder="Your Phone" required>
+<form id="bookingForm">
+<input id="name" type="text" placeholder="Your Name" required>
+<input id="phone" type="tel" placeholder="Your Phone - e.g. 0567128879 or +971567128879" required>
 
-<select>
-<option>Hair Cut - AED 30</option>
-<option>Hair Wash - AED 20</option>
-<option>Beard Trim - AED 20</option>
-<option>Hair Color - AED 100</option>
-<option>Facial - AED 80</option>
-</select>
+<div class="services">
+<label><input type="checkbox" value="Hair Cut"> Hair Cut - Jimmy</label>
+<label><input type="checkbox" value="Hair Wash"> Hair Wash - Peace</label>
+<label><input type="checkbox" value="Beard Trim"> Beard Trim - Jimmy</label>
+<label><input type="checkbox" value="Hair Color"> Hair Color - Jimmy</label>
+<label><input type="checkbox" value="Facial"> Facial - Jimmy</label>
+<label><input type="checkbox" value="Ladies Hair Works"> Ladies Hair Works - Peace</label>
+<label><input type="checkbox" value="Makeup"> Makeup - Peace</label>
+</div>
 
-<select>
+<div id="assigned"></div>
+
+<select id="date">
 <option>Today</option>
 <option>Tomorrow</option>
 </select>
 
-<select>
-<option>10:00 AM</option>
-<option>11:00 AM</option>
-<option>12:00 PM</option>
-<option>2:00 PM</option>
-<option>4:00 PM</option>
-<option>6:00 PM</option>
-<option>8:00 PM</option>
-</select>
-
 <button type="submit">Book Now</button>
 </form>
+
+<script>
+var peaceServices = ["Ladies Hair Works", "Makeup", "Hair Wash"];
+var peaceNumber = "971567128879";
+var jimmyNumber = "971555213858";
+
+function getAssigned() {
+  var selected = [];
+  document.querySelectorAll('.services input').forEach(function(b){
+    if(b.checked) selected.push(b.value);
+  });
+  for(var i=0; i<selected.length; i++){
+    if(peaceServices.indexOf(selected[i]) !== -1) return {name: "Peace", number: peaceNumber};
+  }
+  return {name: "Jimmy", number: jimmyNumber};
+}
+
+function cleanPhone(p){
+  p = p.replace(/[\s\-\(\)]/g, "");
+  if(p.charAt(0) === "+") p = p.substring(1);
+  if(p.charAt(0) === "0") p = "971" + p.substring(1);
+  if(p.length === 9 && p.charAt(0) === "5") p = "971" + p;
+  return p;
+}
+
+document.querySelectorAll('.services input').forEach(function(box){
+  box.addEventListener('change', function(){
+    var checked = document.querySelectorAll('.services input:checked').length;
+    var boxEl = document.getElementById("assigned");
+    if(checked === 0){ boxEl.style.display = "none"; return; }
+    var a = getAssigned();
+    boxEl.style.display = "block";
+    boxEl.innerText = "Your booking will go to " + a.name;
+  });
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var rawPhone = document.getElementById("phone").value.trim();
+  var phone = cleanPhone(rawPhone);
+  var date = document.getElementById("date").value;
+
+  var selected = [];
+  document.querySelectorAll('.services input').forEach(function(b){
+    if(b.checked) selected.push(b.value);
+  });
+
+  if(selected.length === 0){
+    alert("Please select at least 1 service");
+    return;
+  }
+
+  var assigned = getAssigned();
+
+  var message = "Hi P&J Beauty Parlour! I want to book:%0A%0AName: " + encodeURIComponent(name) + "%0APhone: " + phone + "%0AServices: " + encodeURIComponent(selected.join(", ")) + "%0ABooking with: " + assigned.name + "%0ADate: " + date;
+
+  window.open("https://wa.me/" + assigned.number + "?text=" + message, "_blank");
+});
+</script>
 
 </body>
 </html>
