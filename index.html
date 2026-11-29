@@ -1,21 +1,52 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JIM Salon - Book Now</title>
-<style>body{font-family:sans-serif;background:#fff5f7;padding:20px;max-width:500px;margin:auto}h1{color:#d63384;text-align:center}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}button{background:#25D366;color:white;border:none;font-weight:bold}</style>
-</head><body>
- style="text-align:center">Dubai • Book in 30 seconds</p>
-<input id="name" placeholder="Your Name">
-<input id="phone" placeholder="Your Phone">
-<select id="service"><option>Hair Cut - AED 30</option><option>Beard Trim - AED 5</option><option>Hair Colour - AED 20</option><option>Facial - AED 30</option><option>Nail Polish - AED 50</option><option>Acrylic Building - AED 150</option><option>Foot Scrub - AED 50</option></select>
-<input id="date" type="date"><input id="time" type="time">
-<button onclick="book()">Book on WhatsApp ✨</button>
-<script>
-function book(){
- const n=document.getElementById('name').value;
- const s=document.getElementById('service').value;
- const d=document.getElementById('date').value;
- const t=document.getElementById('time').value;
- const msg="Hi JIM Salon! I want to book: "+s+" on "+d+" at "+t+". Name: "+n;
- window.open("https://wa.me/971500000000?text="+encodeURIComponent(msg));
-}
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIM Salon - Book in 30 Seconds</title>
+<style>
+body { font-family: Arial, sans-serif; background: #fff5f5; margin: 0; padding: 20px; text-align: center; }
+img { width: 100%; max-width: 400px; display: block; margin: 0 auto; border-radius: 15px; }
+p { font-size: 18px; margin: 10px 0 20px; }
+input, select, button { width: 100%; max-width: 400px; padding: 15px; margin: 8px auto; display: block; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; box-sizing: border-box; }
+button { background: #000; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<img src="IMG-20261129-WA0287.jpg">
+
+<p>Dubai • Book in 30 seconds</p>
+
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="tel" placeholder="Your Phone" required>
+
+<select>
+<option>Hair Cut - AED 30</option>
+<option>Hair Wash - AED 20</option>
+<option>Beard Trim - AED 20</option>
+<option>Hair Color - AED 100</option>
+<option>Facial - AED 80</option>
+</select>
+
+<select>
+<option>Today</option>
+<option>Tomorrow</option>
+</select>
+
+<select>
+<option>10:00 AM</option>
+<option>11:00 AM</option>
+<option>12:00 PM</option>
+<option>2:00 PM</option>
+<option>4:00 PM</option>
+<option>6:00 PM</option>
+<option>8:00 PM</option>
+</select>
+
+<button type="submit">Book Now</button>
+</form>
+
+</body>
+</html>
