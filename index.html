@@ -22,20 +22,19 @@ button { background: #000; color: #fff; border: none; font-weight: bold; cursor:
 <img src="logo.jpg">
 
 <p>Dubai • Your reliable beauticians • Book in 30 seconds</p>
-<p style="font-size:15px; color:#555;">Peace handles Ladies Hair Works, Hair Wash & Makeup • Jimmy handles the rest</p>
 
 <form id="bookingForm">
 <input id="name" type="text" placeholder="Your Name" required>
 <input id="phone" type="tel" placeholder="Your Phone - e.g. 0567128879 or +971567128879" required>
 
 <div class="services">
-<label><input type="checkbox" value="Hair Cut"> Hair Cut - Jimmy</label>
-<label><input type="checkbox" value="Hair Wash"> Hair Wash - Peace</label>
-<label><input type="checkbox" value="Beard Trim"> Beard Trim - Jimmy</label>
-<label><input type="checkbox" value="Hair Color"> Hair Color - Jimmy</label>
-<label><input type="checkbox" value="Facial"> Facial - Jimmy</label>
-<label><input type="checkbox" value="Ladies Hair Works"> Ladies Hair Works - Peace</label>
-<label><input type="checkbox" value="Makeup"> Makeup - Peace</label>
+<label><input type="checkbox" value="Hair Cut"> Hair Cut</label>
+<label><input type="checkbox" value="Hair Wash"> Hair Wash</label>
+<label><input type="checkbox" value="Beard Trim"> Beard Trim</label>
+<label><input type="checkbox" value="Hair Color"> Hair Color</label>
+<label><input type="checkbox" value="Facial"> Facial</label>
+<label><input type="checkbox" value="Ladies Hair Works"> Ladies Hair Works</label>
+<label><input type="checkbox" value="Makeup"> Makeup</label>
 </div>
 
 <div id="assigned"></div>
@@ -84,29 +83,4 @@ document.querySelectorAll('.services input').forEach(function(box){
 });
 
 document.getElementById("bookingForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var name = document.getElementById("name").value.trim();
-  var rawPhone = document.getElementById("phone").value.trim();
-  var phone = cleanPhone(rawPhone);
-  var date = document.getElementById("date").value;
-
-  var selected = [];
-  document.querySelectorAll('.services input').forEach(function(b){
-    if(b.checked) selected.push(b.value);
-  });
-
-  if(selected.length === 0){
-    alert("Please select at least 1 service");
-    return;
-  }
-
-  var assigned = getAssigned();
-
-  var message = "Hi P&J Beauty Parlour! I want to book:%0A%0AName: " + encodeURIComponent(name) + "%0APhone: " + phone + "%0AServices: " + encodeURIComponent(selected.join(", ")) + "%0ABooking with: " + assigned.name + "%0ADate: " + date;
-
-  window.open("https://wa.me/" + assigned.number + "?text=" + message, "_blank");
-});
-</script>
-
-</body>
-</html>
+  e.preventDefault
